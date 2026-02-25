@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    margin: 0;
+}
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f77760;
+    padding:12px 20px;
+    color:white;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+    font-weight:bold;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    font-size:20px;
+    font-weight:700;
+    font-style:italic;
+}
+
+.logo img{
+    width:45px;
+    height:40px;
+    margin-right:8px;
+    border-radius: 50%;
+}
+input{
+    width: 300px;
+    height: 30px;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="{% static 'shop/logo.jpg' %}" alt="Logo">
+        Chinna Coffees
+    </div>
+
+    <form method="get" action="{% url 'product_list' %}">
+        <input type="search" name="q" placeholder="Search coffee..." value="{{ request.GET.q }}">
+    </form>
+
+    <div class="links">
+        <a href="{% url 'product_list' %}">Menu</a>
+        <a href="{% url 'cart' %}">
+            Cart ({{ request.session.cart|length }})
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
