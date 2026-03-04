@@ -1,67 +1,148 @@
 {% load static %}
+
 <!DOCTYPE html>
+
 <html>
 <head>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-body{
-    margin: 0;
-}
+
 .navbar{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    background:#f77760;
-    padding:12px 20px;
+    padding:12px 40px;
+    background:#b38767;
     color:white;
+    flex-wrap:wrap;
 }
 
-.navbar a{
-    color:white;
-    text-decoration:none;
-    margin-left:15px;
-    font-weight:bold;
-}
+/* Logo */
 
 .logo{
     display:flex;
     align-items:center;
-    font-size:20px;
-    font-weight:700;
-    font-style:italic;
+    font-size:22px;
+    font-weight:bold;
 }
 
 .logo img{
-    width:45px;
-    height:40px;
+    width:40px;
     margin-right:8px;
-    border-radius: 50%;
 }
-input{
-    width: 300px;
-    height: 30px;
-    border-radius: 5px;
+
+/* Search Bar */
+
+.search-box{
+    display:flex;
+    align-items:center;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
 }
+
+.search-box input{
+    border:none;
+    outline:none;
+    padding:8px 12px;
+    width:200px;
+}
+
+.search-btn{
+    border:none;
+    background:#3e2723;
+    color:white;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+.search-btn:hover{
+    background:black;
+}
+
+/* Navigation Links */
+
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:18px;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    text-decoration:underline;
+}
+
+.username{
+    margin-left:15px;
+    font-weight:bold;
+}
+.nav-links a{
+    cursor: pointer;
+}
+
 </style>
+
 </head>
 
 <body>
 
 <div class="navbar">
-    <div class="logo">
-        <img src="{% static 'shop/logo.jpg' %}" alt="Logo">
-        Chinna Coffees
-    </div>
 
-    <form method="get" action="{% url 'product_list' %}">
-        <input type="search" name="q" placeholder="Search coffee..." value="{{ request.GET.q }}">
-    </form>
+<!-- Logo -->
 
-    <div class="links">
+<div class="logo">
+    <img src="{% static 'shop/logo.jpg' %}">
+    Coffee Shop
+</div>
+
+
+<!-- Search -->
+
+<form method="get" action="{% url 'product_list' %}" class="search-box">
+
+    <input type="text" name="q" placeholder="Search coffee..." value="{{ request.GET.q }}">
+
+    <button type="submit" class="search-btn">
+        <i class="fa fa-search"></i>
+    </button>
+
+</form>
+
+
+<!-- Links -->
+
+<div class="nav-links">
+
+    {% if request.path != '/' %}
+        <a href="{% url 'home' %}">Home</a>
+    {% endif %}
+
+    {% if request.path != '/menu/' %}
         <a href="{% url 'product_list' %}">Menu</a>
-        <a href="{% url 'cart' %}">
-            Cart ({{ request.session.cart|length }})
-        </a>
-    </div>
+    {% endif %}
+
+    <a href="{% url 'cart' %}">
+        Cart ({{ request.session.cart|length }})
+    </a>
+
+    {% if user.is_authenticated %}
+        <span class="username">👤 {{ user.username }}</span>
+        <a href="{% url 'user_logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'userlogin' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+
+</div>
+
 </div>
 
 </body>

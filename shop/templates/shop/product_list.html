@@ -121,14 +121,7 @@ function showSection(id){
 }
 
 document.addEventListener("DOMContentLoaded", function(){
-    const params = new URLSearchParams(window.location.search);
-    const tab = params.get("tab");
-
-    if(tab){
-        showSection(tab);
-    }else{
-        showSection("coffee");
-    }
+    showSection("{{ active_tab }}");
 });
 </script>
 

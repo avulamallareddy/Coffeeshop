@@ -1,0 +1,88 @@
+{% include 'shop/navbar.html' %}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Register</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to right,#f8f5f2,#efe7df);
+}
+
+.register-box{
+    width:350px;
+    margin:60px auto;
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.register-box h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#3e2723;
+}
+
+.register-box input{
+    width:100%;
+    padding:10px;
+    margin-bottom:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.btn{
+    width:100%;
+    padding:10px;
+    background:#6f4e37;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#3e2723;
+}
+
+.link{
+    text-align:center;
+    margin-top:10px;
+}
+
+.link a{
+    color:#6f4e37;
+    text-decoration:none;
+    font-weight:600;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+    <h2>Create Account</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.username }}
+    {{ form.email }}
+    {{ form.password }}
+    <button class="btn">Register</button>
+</form>
+
+<div class="link">
+    Already have account?
+    <a href="{% url 'userlogin' %}">Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

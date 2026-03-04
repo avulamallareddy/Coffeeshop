@@ -1,0 +1,133 @@
+{% include 'shop/navbar.html' %}
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Coffee Shop</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#f8f5f2;
+}
+
+/* Hero */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:60px 8%;
+    min-height:30vh;
+}
+
+/* Text */
+.hero-text{
+    max-width:500px;
+}
+
+.hero-text h1{
+    font-size:42px;
+    color:#3e2723;
+    margin-bottom:15px;
+    font-style: italic;
+}
+
+.hero-text p{
+    font-size:18px;
+    color:#6f4e37;
+    margin-bottom:25px;
+}
+
+/* Button */
+.hero-btn{
+    background:#6f4e37;
+    color:white;
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    background:#3e2723;
+    transform:scale(1.05);
+}
+
+/* Image */
+.hero-img img{
+    width:500px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Features */
+.features{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:40px;
+    background:white;
+}
+
+.feature{
+    text-align:center;
+    max-width:220px;
+}
+
+.feature h3{
+    color:#3e2723;
+}
+
+.feature p{
+    color:#6f4e37;
+}
+</style>
+
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Fresh Coffee☕, Warm Moments💕 </h1>
+        <p>
+            Experience the aroma of freshly brewed coffee and handcrafted beverages.
+            Your perfect cup awaits.
+        </p>
+
+    <a href="{% url 'product_list' %}">
+        <button class="hero-btn">Explore Menu</button>
+    </a>
+</div>
+
+<div class="hero-img">
+    <img src="{% static 'shop/coffee-hero.jpg' %}" alt="Coffee">
+</div>
+
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>☕ Premium Beans</h3>
+        <p>Carefully sourced and roasted coffee.</p>
+    </div>
+
+<div class="feature">
+    <h3>🍵 Fresh Tea</h3>
+    <p>Relax with natural herbal blends.</p>
+</div>
+
+<div class="feature">
+    <h3>🥤 Cold Drinks</h3>
+    <p>Chilled beverages for every mood.</p>
+</div>
+
+</section>
+
+</body>
+</html>
